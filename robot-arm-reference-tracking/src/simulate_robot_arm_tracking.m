@@ -1,11 +1,11 @@
-function Project3(controller,varargin)
-% Project3   run simulation of underactuated robot arm
+function simulate_robot_arm_tracking(controller,varargin)
+% simulate_robot_arm_tracking   run simulation of underactuated robot arm
 %
-%   Project3('FunctionName') uses the controller defined by
+%   simulate_robot_arm_tracking('FunctionName') uses the controller defined by
 %       the function 'FunctionName' - for example, in a file with
 %       the name FunctionName.m - in the simulation.
 %
-%   Project3('FunctionName','P1',V1,'P2','V2',...) optionally
+%   simulate_robot_arm_tracking('FunctionName','P1',V1,'P2','V2',...) optionally
 %       defines a number of parameter values:
 %
 %           'team' : a name (e.g., 'FirstName LastName') that, if defined,
@@ -233,7 +233,7 @@ try
     references = struct('q2',process.reference(process.t));
 catch exception
     warning(['The ''references'' function that was passed to\n' ...
-             'Project03 threw the following error:\n\n' ...
+             'simulate_robot_arm_tracking threw the following error:\n\n' ...
              'threw the following error:\n\n' ...
              '==========================\n' ...
              '%s\n', ...
