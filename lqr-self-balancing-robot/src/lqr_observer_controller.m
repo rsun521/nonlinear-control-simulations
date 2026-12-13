@@ -1,11 +1,7 @@
-%
-% STEP #1: Rename this file by replacing "LastName" with your last name.
-%
-
-%
-% STEP #2: Rename, but do NOT modify, this function by replacing "LastName" 
-% with your last name.
-function func = ControllerSun
+% lqr_observer_controller
+% Observer-based LQR controller for the self-balancing robot.
+% The function name must match the file name.
+function func = lqr_observer_controller
 % Do not modify this function.
 func.init = @initControlSystem;
 func.run = @runControlSystem;
@@ -114,7 +110,7 @@ z_hat = z_hat + dt*z_hatdot;
 
 u = ue - K*(z_hat - ze);
 
-tauMax = 100;           
+tauMax = parameters.tauMax;   % same limit the simulator applies (5 N*m)
 u = max(min(u, tauMax), -tauMax);
 
 data.z_hat = z_hat;
