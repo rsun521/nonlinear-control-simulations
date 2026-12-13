@@ -1,94 +1,66 @@
 # Nonlinear Control Simulations
 
-This repository contains a collection of advanced MATLAB projects in nonlinear dynamical systems and state-space control completed in an upper-level applied mathematics course on linear control systems.
+Four MATLAB projects from Math 301 (linear control systems) at Vassar College, Fall 2025. Each one takes a nonlinear mechanical system, linearizes it around an operating point, designs a controller with linear state-space methods, and then tests that controller on the full nonlinear model in simulation.
 
-The projects focus on designing controllers for nonlinear mechanical and robotic systems using techniques such as:
+| Project | System | Control method | Main result |
+|---|---|---|---|
+| [Quadrotor landing](quadrotor-landing-ground-effect) | Vertical quadrotor dynamics with ground effect | PD state feedback around hover | Hovers 1 mm above the ground; 100% success over 100 random starts with moderate gains |
+| [Spacecraft attitude control](spacecraft-attitude-control) | Rigid-body rotation with torque on two axes | Controllability analysis, pole placement | Stabilizes spin about the two controllable axes |
+| [Robot arm reference tracking](robot-arm-reference-tracking) | Two-link arm with one motor | Pole placement, feedforward, integral action | Second joint follows a ±π/4 step reference |
+| [LQR self-balancing robot](lqr-self-balancing-robot) | Two-wheeled balancing robot on a curved road | Infinite-horizon LQR with a state observer | Balances and drives at 6.1 m/s; finished 3 of 5 random test roads |
 
-- state-space linearization
-- pole placement
-- observer design
-- reference tracking
-- integral control
-- infinite-horizon LQR
-- controllability analysis
-- nonlinear simulation with ODE45
+## Methods used
 
-For each project, nonlinear equations of motion were linearized around equilibrium points using Jacobians with respect to the system states and control inputs. Controllers were then designed using linear control theory and tested on the full nonlinear dynamics through simulation and animation.
+- Linearization with Jacobians about an equilibrium state and input
+- Controllability analysis
+- Pole placement (`place`)
+- Infinite-horizon LQR (`lqr`)
+- Luenberger observer for unmeasured states
+- Reference tracking with feedforward gain and integral action
+- Actuator saturation and anti-windup
+- Nonlinear simulation with `ode45`
 
----
+## Repository layout
 
-# Projects
+```
+nonlinear-control-simulations/
+├── quadrotor-landing-ground-effect/
+│   ├── src/        simulator, controller, 100-trial evaluation script
+│   └── reports/    project report (PDF)
+├── spacecraft-attitude-control/
+│   ├── src/        simulator, controller, analysis and report script
+│   └── reports/
+├── robot-arm-reference-tracking/
+│   ├── src/        simulator, controller
+│   └── reports/
+└── lqr-self-balancing-robot/
+    └── src/        simulator, controller, road generator
+```
 
-## 1. Quadrotor Landing Control with Ground Effect
+Each project folder has its own README with the model, the design, the results, and the known limitations.
 
-Designed a state-feedback landing controller for a quadrotor under nonlinear aerodynamic ground effects. The controller regulates altitude and vertical velocity to achieve a stable hover approximately 1 mm above the ground.
-
-### Methods
-- Nonlinear ODE modeling
-- Linearization around hover equilibrium
-- PD/state-feedback control
-- ODE45 simulation
-- Monte Carlo evaluation
-
----
-
-## 2. Spacecraft Attitude Control
-
-Modeled rigid-body spacecraft rotational dynamics and designed a state-feedback controller using pole placement. Performed controllability analysis for different equilibrium angular velocities and stabilized rotation about controllable axes.
-
-### Methods
-- Euler rigid-body dynamics
-- Linearization about equilibrium rotations
-- Controllability matrices
-- Pole placement
-- Torque saturation analysis
-
----
-
-## 3. Gravity-Assisted Robot Arm Reference Tracking
-
-Designed a controller for a nonlinear underactuated two-link robot arm with only one actuated joint. Implemented reference tracking with integral action and anti-windup logic to eliminate steady-state error caused by gravity.
-
-### Methods
-- Symbolic equation-of-motion generation
-- State-space feedback control
-- Reference tracking
-- Integral control
-- Anti-windup under actuator saturation
-
----
-
-## 4. LQR Self-Balancing Robot
-
-Developed an observer-based infinite-horizon LQR controller for a nonlinear two-wheeled self-balancing robot navigating procedurally generated roads.
-
-### Methods
-- Symbolic linearization
-- Infinite-horizon LQR
-- Observer/state estimation
-- Road-following dynamics
-- Nonlinear simulation and visualization
-
----
-
-# Technical Skills
+## Requirements
 
 - MATLAB
-- State-Space Control
-- LQR
-- Observer Design
-- Nonlinear Dynamics
-- ODE45
-- Robotics
-- Aerospace Dynamics
-- Linear Algebra
-- Optimization
-- Scientific Computing
+- Control System Toolbox (`place`, `ctrb`, `lqr`)
+- Symbolic Math Toolbox (robot arm and self-balancing robot, which derive their equations of motion symbolically)
 
----
+## Running a project
 
-# Author
+Open MATLAB in the project's `src` folder and call the simulator with the name of the controller file. For example:
+
+```matlab
+cd quadrotor-landing-ground-effect/src
+simulate_quadrotor_landing('quadrotor_pd_controller')
+```
+
+Each project README lists the exact commands. Press `q` in the figure window to stop a simulation early.
+
+## What I wrote
+
+The simulation environments (`simulate_*.m` and `generate_road.m`) were provided as part of the course. I wrote the controllers, the analysis and evaluation scripts, and the reports.
+
+## Author
 
 Ruize Sun  
-Applied Mathematics & Physics  
-Vassar College
+B.A. Applied Mathematics & Physics, Vassar College  
