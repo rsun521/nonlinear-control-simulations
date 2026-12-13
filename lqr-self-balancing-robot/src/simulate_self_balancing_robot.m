@@ -1,11 +1,11 @@
-function Project5(controller,varargin)
-% Project5 runs the simulation of a two-wheeled robot
+function simulate_self_balancing_robot(controller,varargin)
+% simulate_self_balancing_robot runs the simulation of a two-wheeled robot
 %
-%   Project5('FunctionName') uses the controller defined by
+%   simulate_self_balancing_robot('FunctionName') uses the controller defined by
 %       the function 'FunctionName' - for example, in a file with
 %       the name FunctionName.m - in the simulation.
 %
-%   Project5('FunctionName','P1',V1,'P2','V2',...) optionally
+%   simulate_self_balancing_robot('FunctionName','P1',V1,'P2','V2',...) optionally
 %       defines a number of parameter values:
 %
 %           'team' : a name (e.g., 'FirstName LastName') that, if defined,
