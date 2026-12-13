@@ -1,11 +1,7 @@
-%
-% STEP #1: Rename this file by replacing "LastName" with your last name.
-%
-
-%
-% STEP #2: Rename, but do NOT modify, this function by replacing "LastName" 
-% with your last name.
-function func = ControllerSun
+% quadrotor_pd_controller
+% State-feedback (PD) landing controller for the quadrotor.
+% The function name must match the file name.
+function func = quadrotor_pd_controller
 func.init = @initControlSystem;
 func.run = @runControlSystem;
 end
