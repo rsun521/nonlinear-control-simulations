@@ -1,11 +1,11 @@
-function MakeRoad(varargin)
-% MakeRoad   create a road for use with DesignDemo06
+function generate_road(varargin)
+% generate_road   create a road for use with simulate_self_balancing_robot
 %
-%   MakeRoad creates a road of length 120 meters with piecewise-constant
-%       curvature for use with DesignDemo06. It saves this road (by
+%   generate_road creates a road of length 120 meters with piecewise-constant
+%       curvature for use with simulate_self_balancing_robot. It saves this road (by
 %       default) to 'road.mat'.
 %
-%   MakeRoad('P1',V1,'P2','V2',...) optionally defines a number of
+%   generate_road('P1',V1,'P2','V2',...) optionally defines a number of
 %       parameter values:
 %
 %           'seed' : a non-negative integer that, if defined, will be used
