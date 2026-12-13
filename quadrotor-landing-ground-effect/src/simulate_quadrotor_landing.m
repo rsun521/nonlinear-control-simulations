@@ -1,11 +1,11 @@
-function Project1(controller,varargin)
-% DesignDemo01   run simulation of quadrotor moving on vertical axis
+function simulate_quadrotor_landing(controller,varargin)
+% simulate_quadrotor_landing   run simulation of quadrotor moving on vertical axis
 %
-%   DesignDemo01('FunctionName') uses the controller defined by
+%   simulate_quadrotor_landing('FunctionName') uses the controller defined by
 %       the function 'FunctionName' - for example, in a file with
 %       the name FunctionName.m - in the simulation.
 %
-%   DesignDemo01('FunctionName','P1',V1,'P2','V2',...) optionally
+%   simulate_quadrotor_landing('FunctionName','P1',V1,'P2','V2',...) optionally
 %       defines a number of parameter values:
 %
 %           'team' : a name (e.g., 'FirstName LastName') that, if defined,
@@ -51,7 +51,7 @@ addParameter(p,'datafile',[],@ischar);
 addParameter(p,'moviefile',[],@ischar);
 addParameter(p,'snapshotfile',[],@ischar);
 addParameter(p,'controllerdatatolog',[],@iscell);
-addParameter(p,'perturbmodel',false,@logical);
+addParameter(p,'perturbmodel',false,@islogical);
 addParameter(p,'display',true,@islogical);
 % - Apply input parser
 parse(p,controller,varargin{:});
