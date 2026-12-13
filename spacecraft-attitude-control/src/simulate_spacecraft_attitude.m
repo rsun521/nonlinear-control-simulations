@@ -1,11 +1,11 @@
-function Project2(controller,varargin)
-% Project2   run simulation of rotating satellite
+function simulate_spacecraft_attitude(controller,varargin)
+% simulate_spacecraft_attitude   run simulation of rotating satellite
 %
-%   Project2('FunctionName') uses the controller defined by
+%   simulate_spacecraft_attitude('FunctionName') uses the controller defined by
 %       the function 'FunctionName' - for example, in a file with
 %       the name FunctionName.m - in the simulation.
 %
-%   Project2('FunctionName','P1',V1,'P2','V2',...) optionally
+%   simulate_spacecraft_attitude('FunctionName','P1',V1,'P2','V2',...) optionally
 %       defines a number of parameter values:
 %
 %           'team' : a name (e.g., 'FirstName LastName') that, if defined,
@@ -215,7 +215,7 @@ try
     references = struct('r',process.reference(process.t));
 catch exception
     warning(['The ''references'' function that was passed to\n' ...
-             'Project04 threw the following error:\n\n' ...
+             'simulate_spacecraft_attitude threw the following error:\n\n' ...
              'threw the following error:\n\n' ...
              '==========================\n' ...
              '%s\n', ...
