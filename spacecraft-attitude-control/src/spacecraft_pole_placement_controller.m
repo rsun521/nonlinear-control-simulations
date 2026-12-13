@@ -1,11 +1,7 @@
-%
-% STEP #1: Rename this file by replacing "LastName" with your last name.
-%
-
-%
-% STEP #2: Rename, but do NOT modify, this function by replacing "LastName" 
-% with your last name.
-function func = ControllerSun
+% spacecraft_pole_placement_controller
+% Pole-placement state-feedback controller for spacecraft angular velocity.
+% The function name must match the file name.
+function func = spacecraft_pole_placement_controller
 % Do not modify this function.
 func.init = @initControlSystem;
 func.run = @runControlSystem;
