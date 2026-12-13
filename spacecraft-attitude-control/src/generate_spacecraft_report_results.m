@@ -1,13 +1,14 @@
-%% run_Project2_report.m
+%% generate_spacecraft_report_results.m
 % Generate all results for Project 2 report
-% Requires: Project2.m, ControllerSun.m in the same folder
+% Requires: simulate_spacecraft_attitude.m and
+%           spacecraft_pole_placement_controller.m in the same folder
 
 clear; clc; close all
 
 TEAM = 'Ruize Sun';
 
 %% ------------------------------------------------------------------------
-%  0) Physical parameters (match Project2 defaults)
+%  0) Physical parameters (match simulate_spacecraft_attitude defaults)
 m  = 1;
 l1 = 1.5; l2 = 1.0; l3 = 0.2;
 J1 = (m/12)*(l2^2 + l3^2);
@@ -44,7 +45,7 @@ end
 
 %% ------------------------------------------------------------------------
 %  2) Pole placement for controllable equilibria (report values)
-%     NOTE: ControllerSun.m already places poles internally using data.des_poles.
+%     NOTE: spacecraft_pole_placement_controller.m already places poles internally using data.des_poles.
 %     Here we also compute a K for documentation & to report the closed-loop poles.
 des_poles = [-2.5 -3.0 -3.5];  % gentle to avoid torque saturation in sim
 
@@ -68,7 +69,7 @@ end
 
 %% ------------------------------------------------------------------------
 %  3) Simulations for the controllable equilibrium
-%     We will use the same poles inside ControllerSun.m (you can adjust there).
+%     We will use the same poles inside spacecraft_pole_placement_controller.m (you can adjust there).
 %     Choose the controllable eq automatically:
 ctrl_idx = find([results.rank] == 3, 1, 'first');
 if isempty(ctrl_idx)
@@ -79,7 +80,7 @@ ref_fun = @(t) we_ctrl;           % constant reference
 
 % 3a) Small-error, no disturbance (for "local" linear design demo)
 disp('Running SIM 1: small error, no disturbance...');
-Project2('ControllerSun', ...
+simulate_spacecraft_attitude('spacecraft_pole_placement_controller', ...
     'team', TEAM, ...
     'diagnostics', true, ...
     'reference', ref_fun, ...
@@ -90,7 +91,7 @@ Project2('ControllerSun', ...
 
 % 3b) Moderate error, still within basin (tune if needed)
 disp('Running SIM 2: moderate initial error...');
-Project2('ControllerSun', ...
+simulate_spacecraft_attitude('spacecraft_pole_placement_controller', ...
     'team', TEAM, ...
     'diagnostics', true, ...
     'reference', ref_fun, ...
@@ -101,7 +102,7 @@ Project2('ControllerSun', ...
 
 % 3c) With unknown disturbance torques
 disp('Running SIM 3: disturbance on...');
-Project2('ControllerSun', ...
+simulate_spacecraft_attitude('spacecraft_pole_placement_controller', ...
     'team', TEAM, ...
     'diagnostics', true, ...
     'reference', ref_fun, ...
