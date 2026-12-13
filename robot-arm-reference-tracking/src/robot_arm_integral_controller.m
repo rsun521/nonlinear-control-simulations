@@ -1,11 +1,7 @@
-%
-% STEP #1: Rename this file by replacing "LastName" with your last name.
-%
-
-%
-% STEP #2: Rename, but do NOT modify, this function by replacing "LastName" 
-% with your last name.
-function func = ControllerSun
+% robot_arm_integral_controller
+% Reference-tracking controller with integral action for the two-link arm.
+% The function name must match the file name.
+function func = robot_arm_integral_controller
 % Do not modify this function.
 func.init = @initControlSystem;
 func.run = @runControlSystem;
