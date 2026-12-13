@@ -13,7 +13,7 @@ for i = 1:n
     fprintf('Running simulation %d of %d \n',i,n)
 
     % Run simulation without graphics and save data
-    Project1('ControllerSun','datafile','data.mat','display',false);
+    simulate_quadrotor_landing('quadrotor_pd_controller','datafile','data.mat','display',false);
 
     % Load data
     load('data.mat');   % loads processdata, controllerdata
